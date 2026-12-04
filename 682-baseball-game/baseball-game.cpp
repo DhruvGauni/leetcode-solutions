@@ -1,29 +1,13 @@
 class Solution {
 public:
-    int calPoints(vector<string>& operations) {
-        stack<int> ans;
-        for(int i = 0;i<operations.size();i++){
-            if(operations[i] == "D"){
-                ans.push(ans.top()*2);
-            }
-            else if(operations[i] == "C"){
-                ans.pop(); 
-            }
-            else if(operations[i] == "+"){
-                int a = ans.top();
-                ans.pop();
-                int b = ans.top();
-                ans.push(a);
-                ans.push(a+b);
-            }
-            else ans.push(stoi(operations[i]));
+    int calPoints(vector<string>& ops) {
+        vector<int> v;
+        for (auto& s : ops) {
+            if (s == "C") v.pop_back();
+            else if (s == "D") v.push_back(v.back() * 2);
+            else if (s == "+") v.push_back(v[v.size()-1] + v[v.size()-2]);
+            else v.push_back(stoi(s));
         }
-        int sum = 0;
-        while (!ans.empty()){
-        sum += ans.top();
-        ans.pop();
-        }
-        return sum;
-        
+        return accumulate(v.begin(), v.end(), 0);
     }
 };
