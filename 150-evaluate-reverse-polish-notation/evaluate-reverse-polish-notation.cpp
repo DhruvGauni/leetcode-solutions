@@ -1,18 +1,25 @@
 class Solution {
 public:
     int evalRPN(vector<string>& tokens) {
-        stack<long long> num;
-        for (auto& i : tokens) {
-            if (i == "+" || i == "*" || i == "-" || i == "/") {
-                long long b = num.top(); num.pop();
-                long long a = num.top(); num.pop();
-                if (i == "+") num.push(a + b);
-                else if (i == "*") num.push(a * b);
-                else if (i == "-") num.push(a - b);
-                else num.push(a / b);
+        vector<int> st;
+        st.reserve(tokens.size());
+
+        for (const string& t : tokens) {
+            // An operator is a 1-char token that isn't a digit.
+            // (Negative numbers like "-11" have size > 1.)
+            if (t.size() == 1 && !isdigit(t[0])) {
+                int b = st.back(); st.pop_back();
+                int a = st.back();
+                switch (t[0]) {
+                    case '+': st.back() = a + b; break;
+                    case '-': st.back() = a - b; break;
+                    case '*': st.back() = a * b; break;
+                    default:  st.back() = a / b;
+                }
+            } else {
+                st.push_back(atoi(t.c_str()));
             }
-            else num.push(stoll(i));
         }
-        return num.top();
+        return st.back();
     }
 };
