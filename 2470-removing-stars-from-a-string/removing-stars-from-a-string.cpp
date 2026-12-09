@@ -1,7 +1,7 @@
 class Solution {
 public:
     string removeStars(string s) {
-        string ans = "";
+        vector<char> ans;
         int n = s.size();
         ans.reserve(n);
         for(int i = 0;i<n;i++){
@@ -10,6 +10,13 @@ public:
             }
             else ans.push_back(s[i]);
         }
-        return ans;
+        string k = "";
+        k.reserve(ans.size());
+        int b = 0;
+        for(auto& m : ans){
+            k.push_back(m);
+            b++;
+        }
+        return k;
     }
 };
